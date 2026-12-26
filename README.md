@@ -8,7 +8,7 @@ A *tamga* is the mark a Bashkir family used to sign its property.
 
 ![Home page: daily goal, level, achievements and recent translations](docs/home.png)
 
-We made it for task 3 of the Cyber 102 hackathon.
+We made it for task 3 of Cyber 102, an all-Russian hackathon, and took third place.
 
 ## How a translation gets into the database
 
