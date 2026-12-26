@@ -52,7 +52,7 @@ def quiz_q(i):
     return {"kind": "quiz", "id": i, "q": q, "options": opts}
 
 # ---------- сборка предложений из базы фрагментов ----------
-TOK = re.compile(r"[^\s.,!?;:«»\"“”()…]+")
+TOK = re.compile(r"[^\s.,!?;:«»\"“”()…—–]+")
 def words(t): return TOK.findall(t)
 
 def build_task(s, exclude=()):

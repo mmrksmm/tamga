@@ -1,7 +1,7 @@
 import os, sys, tempfile
 os.environ["DATABASE_URL"] = "sqlite:///" + os.path.join(tempfile.mkdtemp(), "t.db")
 os.environ.update(DEV_SHOW_CODE="1", DEMO_SEED="1", CONSENSUS_MIN_VOTERS="3", AUDIO_DIR=tempfile.mkdtemp(), TTS_DISABLED="1", PLANT_RATE="0")
-os.environ.pop("SMTP_HOST", None)
+os.environ["SMTP_HOST"] = ""  # пустое значение: иначе envload подставит адрес Gmail и тесты попробуют отправить письма
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "app"))
 from fastapi.testclient import TestClient
 from main import app
@@ -26,7 +26,8 @@ def test_goal_counts_only_correct():
     old = extra.PLANT_RATE
     try:
         extra.PLANT_RATE = 1.0                      # все задания — с подставной ошибкой
-        it = c.get("/api/daily?pair=ba-ru", headers=h).json()["items"][0]
+        items = c.get("/api/daily?pair=ba-ru", headers=h).json()["items"]
+        it = next(x for x in items if x["mode"] == "check")   # у одной фразы нет автоперевода, ловушки в ней быть не может
         r = c.post("/api/answer", json={"fragment_id": it["id"], "pair": "ba-ru", "kind": "confirm"}, headers=h).json()
         assert r["error"] and r["today"] == 0 and r["user"]["streak"] == 0
     finally:
