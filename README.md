@@ -2,7 +2,7 @@
 
 [Русская версия](README.ru.md)
 
-Tamga is a website and a Telegram bot for learning Bashkir, a Turkic language spoken mostly in Bashkortostan, Russia. Students translate five short fragments a day. Their answers are compared, and the translations people agree on go into an open database that can be used later to train translators and speech tools.
+Tamga is a website and a Telegram bot for learning Bashkir, a Turkic language spoken mostly in Bashkortostan, Russia. Students translate five short fragments a day. Their answers are compared, and the translations people agree on go into a database that can be used later to train translators and speech tools.
 
 A *tamga* is the mark a Bashkir family used to sign its property.
 
